@@ -11,6 +11,7 @@ import RoadmapDialog from '../dialog/RoadmapDialog';
 import GamerEmailDialog from '../dialog/GamerEmailDialog';
 import {
   bitKeepConnector,
+  injectedConnector,
   metaMaskConnector,
   particleAuthConnector,
   publicClient,
@@ -23,7 +24,7 @@ import { fontVariants } from '@/constants/font';
 
 const config = createConfig({
   autoConnect: true,
-  connectors: [metaMaskConnector, tokenPocketConnector, bitKeepConnector, particleAuthConnector, walletConnectConnector],
+  connectors: [injectedConnector, metaMaskConnector, tokenPocketConnector, bitKeepConnector, particleAuthConnector, walletConnectConnector],
   publicClient,
   webSocketPublicClient,
 });

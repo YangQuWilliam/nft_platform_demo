@@ -1,5 +1,6 @@
 import { configureChains } from 'wagmi';
 import { bsc, bscTestnet, mainnet, polygon, linea, lineaTestnet } from 'wagmi/chains';
+import { jsonRpcProvider } from 'wagmi/providers/jsonRpc';
 import { publicProvider } from 'wagmi/providers/public';
 import { MetaMaskConnector } from 'wagmi/connectors/metaMask';
 import { InjectedConnector } from 'wagmi/connectors/injected';
@@ -9,10 +10,27 @@ import { PARTICLE_APP_ID, PARTICLE_CLIENT_KEY, PARTICLE_PROJECT_ID } from '@/con
 
 export const { chains, publicClient, webSocketPublicClient } = configureChains(
   [mainnet, bsc, bscTestnet, polygon, linea, lineaTestnet],
-  [publicProvider()],
+  [
+    jsonRpcProvider({
+      rpc: (chain) => {
+        const urls: Record<number, string> = {
+          [mainnet.id]: '/api/rpc/eth',
+          [polygon.id]: '/api/rpc/polygon',
+          [bsc.id]: '/api/rpc/bsc',
+        };
+        return urls[chain.id] ? { http: urls[chain.id] } : null;
+      },
+    }),
+    publicProvider(),
+  ],
 );
 
 export const metaMaskConnector = new MetaMaskConnector({ chains });
+
+export const injectedConnector = new InjectedConnector({
+  chains,
+  options: { name: 'Browser Wallet', shimDisconnect: true },
+});
 
 export const walletConnectConnector = new WalletConnectConnector({
   chains,

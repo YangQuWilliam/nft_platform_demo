@@ -44,23 +44,26 @@ function WalletConnect({ setWalletType }: WalletConnectProps) {
     <div className="flex-center-y p-6">
       <h4 className="text-xl font-medium">Connect wallet</h4>
       <div className="mt-6 grid grid-cols-2 gap-3 px-4">
-        <Button type="bordered" className="flex-center col-span-2 gap-2" onClick={() => onConnectClick('meta_mask', 0)}>
+        <Button type="bordered" className="flex-center col-span-2 gap-2" onClick={() => onConnectClick('browser_wallet', 0)}>
+          <span className="text-sm">Browser Wallet (Rabby / MetaMask)</span>
+        </Button>
+        <Button type="bordered" className="flex-center col-span-2 gap-2" onClick={() => onConnectClick('meta_mask', 1)}>
           <img className="h-7.5 w-7.5" src="/img/metamask@2x.png" alt="meta_mask" />
           <span className="text-sm">MetaMask</span>
         </Button>
-        <Button type="bordered" className="flex-center gap-2" onClick={() => onConnectClick('token_pocket', 1)}>
+        <Button type="bordered" className="flex-center gap-2" onClick={() => onConnectClick('token_pocket', 2)}>
           <img className="h-7.5 w-7.5" src="/img/tokenPocket.png" alt="TokenPocket" />
           <span className="text-sm">TokenPocket</span>
         </Button>
-        <Button type="bordered" className="flex-center gap-2" onClick={() => onConnectClick('bitget_wallet', 2)}>
+        <Button type="bordered" className="flex-center gap-2" onClick={() => onConnectClick('bitget_wallet', 3)}>
           <img className="h-7.5 w-7.5" src="/img/bitgetWallet.png" alt="BitgetWallet" />
           <span className="text-sm">Bitget Wallet</span>
         </Button>
-        <Button type="bordered" className="flex-center gap-2 px-6" onClick={() => onConnectClick('particle_network', 3)}>
+        <Button type="bordered" className="flex-center gap-2 px-6" onClick={() => onConnectClick('particle_network', 4)}>
           <img className="h-7.5 w-7.5" src="/img/particleNetwork.png" alt="ParticleNetwork" />
           <span className="whitespace-nowrap text-sm">Particle Network</span>
         </Button>
-        <Button type="bordered" className="flex-center gap-2" onClick={() => onConnectClick('wallet_connect', 4)}>
+        <Button type="bordered" className="flex-center gap-2" onClick={() => onConnectClick('wallet_connect', 5)}>
           <img className="h-7.5 w-7.5" src="/img/walletconnet.png" alt="wallet_connect" />
           <span className="text-sm">WalletConnect</span>
         </Button>

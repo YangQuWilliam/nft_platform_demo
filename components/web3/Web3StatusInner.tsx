@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
 import ReactGA from 'react-ga4';
-import { useAccount } from 'wagmi';
+import { useAccount, useBalance } from 'wagmi';
+import { mainnet, polygon, bsc } from 'wagmi/chains';
 import classNames from 'classnames';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import Jazzicon, { jsNumberForAddress } from 'react-jazzicon';
@@ -10,6 +11,18 @@ import { useBABTBalanceOf } from '@/hooks/useContract';
 import { gamerEmailInfoAtom } from '@/store/gamer/state';
 import Popover from '../popover';
 import { useLogoutCallback } from '@/hooks/user';
+
+function NativeBalance({ address, chainId, label }: { address: `0x${string}`; chainId: number; label: string }) {
+  const { data, isLoading } = useBalance({ address, chainId });
+  return (
+    <div className="flex items-center justify-between gap-6 text-sm">
+      <span className="text-white/50">{label}</span>
+      <span className="font-medium text-white">
+        {isLoading ? '…' : data ? `${parseFloat(data.formatted).toFixed(4)} ${data.symbol}` : '—'}
+      </span>
+    </div>
+  );
+}
 
 function Web3StatusInner() {
   const { address, connector } = useAccount();
@@ -36,6 +49,11 @@ function Web3StatusInner() {
           <div className="flex items-start gap-3">
             <div className="backdrop-box flex flex-col gap-3 rounded-lg p-3">
               <p>{gamerEmailInfo.email}</p>
+              <div className="flex flex-col gap-1.5 border-t border-white/10 pt-2">
+                <NativeBalance address={address} chainId={mainnet.id} label="ETH" />
+                <NativeBalance address={address} chainId={polygon.id} label="MATIC" />
+                <NativeBalance address={address} chainId={bsc.id} label="BNB" />
+              </div>
               <div
                 className="flex-center cursor-pointer rounded-lg p-2.5 hover:bg-white/[0.12] hover:backdrop-blur-lg"
                 onClick={logout}
